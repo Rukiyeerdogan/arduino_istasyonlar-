@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #FAF6F0;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F2ECE1;
+  --border-card: #E2D9C8;
+  --text-main: #1E293B;
+  --text-muted: #475569;
+
+  /* PDF Renk Paleti */
+  --color-positive: #E05A2B; /* Sıcak Turuncu (+) */
+  --color-negative: #025E8A; /* Okyanus Mavisi (-) */
+  --color-signal: #D99B26;   /* Yumuşak Amber */
+  --color-safe: #0F766E;     /* Güvenli / Başarılı */
+
+  --font-active: var(--font-lexend), system-ui, sans-serif;
+}
+
+.theme-lowlight {
+  --bg-page: #1C2026;
+  --bg-card: #252A32;
+  --bg-subtle: #2F3640;
+  --border-card: #3B4351;
+  --text-main: #E6EAF0;
+  --text-muted: #A8B3C2;
+  --color-positive: #E37A54;
+  --color-negative: #4DA3D4;
+  --color-signal: #DFAD4B;
+  --color-safe: #2DD4BF;
+}
+
+.theme-dyslexia {
+  --font-active: var(--font-atkinson), var(--font-lexend), sans-serif;
+  letter-spacing: 0.045em;
+  word-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+.font-size-normal {
+  font-size: 16px;
+}
+
+.font-size-large {
+  font-size: 18px;
+}
+
+.font-size-xlarge {
+  font-size: 21px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-active);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Yüksek erişilebilirlik klavye odak halkası */
+*:focus-visible {
+  outline: 3px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Elektrik akışı animasyonu */
+@keyframes flowDots {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-flow {
+  stroke-dasharray: 6 6;
+  animation: flowDots 1s linear infinite;
+}
+
+.focus-mode .animate-flow,
+.focus-mode .decorative-pulse {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow,
+  .decorative-pulse {
+    animation: none !important;
+  }
+}
